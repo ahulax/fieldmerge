@@ -1,7 +1,7 @@
 {
 	"id": "fieldmerge",
 	"name": "Fieldmerge",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.10.0",
 	"description": "Fill your own Word templates with note properties, for one note, a whole folder or every row of a base.",
 	"author": "ahulax",

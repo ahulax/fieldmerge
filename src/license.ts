@@ -1,7 +1,7 @@
 import type { RequestUrlParam, RequestUrlResponse } from 'obsidian';
 
 export const GUMROAD_PRODUCT_ID = 'XtXA5hlWGLLAIh_4tQ3ssg==';
-export const BUY_URL = 'https://dcharpax.gumroad.com/l/tvvzrd';
+export const BUY_URL = 'https://gumroad.com/l/tvvzrd';
 export const PRICE = '15 USD';
 
 const VERIFY_URL = 'https://api.gumroad.com/v2/licenses/verify';
@@ -15,6 +15,7 @@ export interface LicenseResult {
 
 interface GumroadAnswer {
 	success?: unknown;
+	message?: unknown;
 	purchase?: {
 		refunded?: unknown;
 		chargebacked?: unknown;
@@ -60,6 +61,9 @@ export async function verifyLicense(key: string, request: RequestFunction): Prom
 	const answer = readAnswer(response.text);
 	if (response.status >= 500 || response.status === 429 || !answer) {
 		return { unlocked: false, message: 'Gumroad cannot check keys right now. Try again in a few minutes.' };
+	}
+	if (answer.success !== true && typeof answer.message === 'string' && /disabled/i.test(answer.message)) {
+		return { unlocked: false, message: 'This license key has been turned off.' };
 	}
 	if (answer.success !== true || !answer.purchase) {
 		return { unlocked: false, message: 'This license key is not valid for Fieldmerge. Copy it again from your Gumroad receipt.' };

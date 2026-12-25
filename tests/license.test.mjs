@@ -30,6 +30,7 @@ test('wrong, refunded, disputed and won-dispute keys', async () => {
 	const check = async (status, answer) => lib.verifyLicense('KEY', server(status, answer).request);
 	const cases = [
 		[404, { success: false, message: 'That license does not exist.' }, false, /not valid/],
+		[404, { success: false, message: 'This license key has been disabled.' }, false, /turned off/],
 		[200, purchase({ refunded: true }), false, /refunded/],
 		[200, purchase({ disputed: true }), false, /disputed/],
 		[200, purchase({ chargebacked: true }), false, /disputed/],

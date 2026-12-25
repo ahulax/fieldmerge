@@ -1,6 +1,6 @@
 {
   "name": "fieldmerge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Fill your own Word templates from note properties.",
   "license": "MIT",

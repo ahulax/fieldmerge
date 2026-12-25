@@ -72,7 +72,7 @@ Paid:
 - Fill a template for every row of a base
 - Repeating table rows. In the free version, the whole list goes into one row.
 
-[Buy a license](https://dcharpax.gumroad.com/l/tvvzrd), then paste the key in the settings and select **Unlock**.
+[Buy a license](https://gumroad.com/l/tvvzrd), then paste the key in the settings and select **Unlock**.
 
 ## Network use
 
