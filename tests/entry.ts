@@ -9,8 +9,7 @@ export * from '../src/markers';
 export * from '../src/merge';
 export * from '../src/settings';
 export * from '../src/ui/documents-view';
-export * from '../src/ui/settings-tab';
 export * from '../src/values';
 export { default as FieldmergePlugin } from '../src/main';
-// @ts-expect-error The stub has more than the real module.
-export { BooleanValue, FormulaError, ListValue, network, NullValue, NumberValue, Setting } from 'obsidian';
+// @ts-expect-error The stub has one class more than the real module.
+export { BooleanValue, FormulaError, ListValue, NullValue, NumberValue } from 'obsidian';

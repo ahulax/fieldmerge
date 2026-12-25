@@ -63,16 +63,7 @@ export class Notice {
 }
 export class Modal {}
 export class FuzzySuggestModal {}
-export class PluginSettingTab {
-	constructor(app) {
-		this.app = app;
-		this.containerEl = { rows: [], empty() { this.rows = []; } };
-		this.updates = 0;
-	}
-	update() {
-		this.updates++;
-	}
-}
+export class PluginSettingTab {}
 export class BasesView {}
 export class Value {
 	constructor(data) {
@@ -99,101 +90,9 @@ export class ListValue extends NotNullValue {
 }
 /** The app returns formula errors like this. The class itself is not part of the public API. */
 export class FormulaError extends Value {}
-/** Chainable control that remembers its values and handlers. */
-class Control {
-	constructor() {
-		this.options = [];
-		this.inputEl = { setAttribute() {}, addClass() {}, addEventListener() {} };
-	}
-	setPlaceholder() {
-		return this;
-	}
-	addOption(value) {
-		this.options.push(value);
-		return this;
-	}
-	setValue(value) {
-		this.value = value;
-		return this;
-	}
-	getValue() {
-		return this.value;
-	}
-	setButtonText(text) {
-		this.text = text;
-		return this;
-	}
-	setDisabled() {
-		return this;
-	}
-	onChange(handler) {
-		this.change = handler;
-		return this;
-	}
-	onClick(handler) {
-		this.click = handler;
-		return this;
-	}
-}
-/** An element that remembers the controls made inside it. */
-export class FakeElement {
-	constructor(controls = []) {
-		this.controls = controls;
-	}
-	createDiv() {
-		return new FakeElement(this.controls);
-	}
-	createSpan() {
-		return new FakeElement(this.controls);
-	}
-	setText(text) {
-		this.text = text;
-	}
-}
-export class Setting {
-	constructor(containerEl) {
-		this.controlEl = new FakeElement();
-		this.controls = this.controlEl.controls;
-		containerEl?.rows.push(this);
-	}
-	setName(name) {
-		this.name = name;
-		return this;
-	}
-	setDesc(desc) {
-		this.desc = desc;
-		return this;
-	}
-	setHeading() {
-		this.heading = true;
-		return this;
-	}
-	add(build) {
-		const control = new Control();
-		this.controls.push(control);
-		build(control);
-		return this;
-	}
-	addText(build) {
-		return this.add(build);
-	}
-	addDropdown(build) {
-		return this.add(build);
-	}
-	addButton(build) {
-		return this.add(build);
-	}
-}
-export class ButtonComponent extends Control {
-	constructor(parent) {
-		super();
-		parent.controls.push(this);
-	}
-}
-export class TextComponent extends ButtonComponent {}
-/** Tests set network.reply. Without it, any request is an error. */
-export const network = { reply: null };
-export const requestUrl = async (request) => {
-	if (!network.reply) throw new Error('Tests must not use the network.');
-	return network.reply(request);
+export class Setting {}
+export class ButtonComponent {}
+export class TextComponent {}
+export const requestUrl = () => {
+	throw new Error('Tests must not use the network.');
 };

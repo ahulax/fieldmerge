@@ -119,12 +119,6 @@
 	margin-top: var(--size-4-2);
 }
 
-.setting-item-control > .fieldmerge-unlock {
-	flex: 1;
-	max-width: 420px;
-	text-align: start;
-}
-
 .fieldmerge-key {
 	flex: 1;
 	min-width: 200px;
