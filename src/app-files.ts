@@ -76,7 +76,8 @@ export function formatOptions(settings: FieldmergeSettings): FormatOptions {
 		yesText: settings.yesText,
 		noText: settings.noText,
 		whenMissing: settings.whenMissing,
-		today: moment().format('YYYY-MM-DD'),
+		// Not moment(): the types of the app export a namespace, which strict module settings do not allow to be called.
+		today: moment.unix(Date.now() / 1000).format('YYYY-MM-DD'),
 		formatDate: (iso, format) => {
 			const date = moment.parseZone(iso);
 			return date.isValid() ? date.format(format) : iso;

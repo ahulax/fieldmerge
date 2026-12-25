@@ -6,6 +6,14 @@ Write markers such as `{client}` in a Word file. Fieldmerge puts the values from
 
 ![Fill a template from one note](docs/fill-one-note.png)
 
+## Install
+
+1. Open **Settings > Community plugins > Browse**.
+2. Search for **Fieldmerge**.
+3. Select **Install**, then **Enable**.
+
+Directory page: https://community.obsidian.md/plugins/fieldmerge
+
 ## Fill a template from one note
 
 1. In Word, write property names in braces where the values should go. Example: `Dear {contact}, the total is {total}.`
