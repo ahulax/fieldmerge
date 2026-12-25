@@ -1,0 +1,157 @@
+.fieldmerge-modal {
+	--dialog-width: 640px;
+}
+
+.fieldmerge-wide {
+	width: 100%;
+	min-width: 220px;
+}
+
+.fieldmerge-callout,
+.fieldmerge-paid {
+	margin: var(--size-4-3) 0;
+	padding: var(--size-4-3);
+	border-radius: var(--radius-m);
+	background-color: var(--background-secondary);
+}
+
+.fieldmerge-callout {
+	border-inline-start: 3px solid var(--text-warning);
+}
+
+.fieldmerge-callout.is-error {
+	border-inline-start-color: var(--text-error);
+}
+
+.fieldmerge-callout ul {
+	margin: var(--size-4-1) 0;
+	padding-inline-start: var(--size-4-5);
+}
+
+.fieldmerge-paid-title {
+	font-weight: var(--font-semibold);
+	margin-bottom: var(--size-4-1);
+}
+
+.fieldmerge-ok {
+	color: var(--text-muted);
+}
+
+.fieldmerge-problem {
+	color: var(--text-warning);
+}
+
+.fieldmerge-hint {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.fieldmerge-scroll {
+	max-height: 40vh;
+	overflow-y: auto;
+	margin: var(--size-4-3) 0;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--radius-m);
+}
+
+.fieldmerge-preview {
+	max-height: 32vh;
+}
+
+.fieldmerge-table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: var(--font-ui-small);
+}
+
+.fieldmerge-table th,
+.fieldmerge-table td {
+	padding: var(--size-4-1) var(--size-4-3);
+	text-align: start;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.fieldmerge-table th {
+	color: var(--text-muted);
+	font-weight: var(--font-medium);
+}
+
+.fieldmerge-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.fieldmerge-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
+	margin-top: var(--size-4-3);
+}
+
+.fieldmerge-bar > span {
+	flex: 1;
+}
+
+.fieldmerge-preview-row {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--size-4-2);
+	padding: var(--size-4-2) var(--size-4-3);
+	font-size: var(--font-ui-small);
+	border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.fieldmerge-preview-row:last-child {
+	border-bottom: none;
+}
+
+.fieldmerge-preview-text {
+	overflow-wrap: anywhere;
+}
+
+.fieldmerge-unlock-row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
+	margin-top: var(--size-4-2);
+}
+
+.fieldmerge-key {
+	flex: 1;
+	min-width: 200px;
+}
+
+.fieldmerge-message {
+	margin-top: var(--size-4-2);
+}
+
+.fieldmerge-message:empty {
+	display: none;
+}
+
+.fieldmerge-unlock > .fieldmerge-hint {
+	margin-top: var(--size-4-2);
+}
+
+.fieldmerge-progress {
+	width: 100%;
+}
+
+.fieldmerge-list {
+	max-height: 40vh;
+	overflow-y: auto;
+	overflow-wrap: anywhere;
+}
+
+.fieldmerge-view {
+	padding: var(--size-4-3);
+	height: 100%;
+	overflow-y: auto;
+}
+
+.fieldmerge-view .fieldmerge-table {
+	margin-top: var(--size-4-3);
+}

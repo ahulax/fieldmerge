@@ -1,0 +1,98 @@
+// A small stand-in for the app API. Only what the logic touches.
+import momentModule from 'moment';
+
+export const moment = momentModule;
+export const normalizePath = (path) =>
+	path.replace(/[\\/]+/g, '/').replace(/^\/|\/$/g, '').replace(/\u{a0}/gu, ' ').normalize('NFC') || '/';
+export class TAbstractFile {}
+export class TFile extends TAbstractFile {
+	constructor(path, parent) {
+		super();
+		this.path = path;
+		this.name = path.split('/').pop();
+		this.extension = this.name.includes('.') ? this.name.split('.').pop() : '';
+		this.basename = this.name.replace(/\.[^.]+$/, '');
+		this.parent = parent ?? null;
+	}
+}
+export class TFolder extends TAbstractFile {
+	constructor(path, children = []) {
+		super();
+		this.path = path;
+		this.name = path.split('/').pop();
+		this.children = children;
+	}
+	isRoot() {
+		return this.path === '/';
+	}
+}
+export class Vault {
+	static recurseChildren(root, visit) {
+		visit(root);
+		for (const child of root.children ?? []) Vault.recurseChildren(child, visit);
+	}
+}
+export class Plugin {
+	constructor(app, manifest) {
+		this.app = app;
+		this.manifest = manifest;
+		this.commands = [];
+		this.views = [];
+		this.saved = null;
+	}
+	addCommand(command) {
+		this.commands.push(command);
+	}
+	registerEvent() {}
+	registerBasesView(id, registration) {
+		this.views.push({ id, registration });
+	}
+	addSettingTab() {}
+	async loadData() {
+		return this.saved;
+	}
+	async saveData(data) {
+		this.saved = JSON.parse(JSON.stringify(data));
+	}
+}
+export const notices = [];
+export class Notice {
+	constructor(message) {
+		notices.push(message);
+	}
+}
+export class Modal {}
+export class FuzzySuggestModal {}
+export class PluginSettingTab {}
+export class BasesView {}
+export class Value {
+	constructor(data) {
+		this.data = data;
+	}
+	toString() {
+		return String(this.data);
+	}
+	isTruthy() {
+		return Boolean(this.data);
+	}
+}
+export class NullValue extends Value {}
+export class NotNullValue extends Value {}
+export class BooleanValue extends NotNullValue {}
+export class NumberValue extends NotNullValue {}
+export class ListValue extends NotNullValue {
+	length() {
+		return this.data.length;
+	}
+	get(index) {
+		return this.data[index];
+	}
+}
+/** The app returns formula errors like this. The class itself is not part of the public API. */
+export class FormulaError extends Value {}
+export class Setting {}
+export class ButtonComponent {}
+export class TextComponent {}
+export const requestUrl = () => {
+	throw new Error('Tests must not use the network.');
+};
