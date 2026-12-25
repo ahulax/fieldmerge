@@ -1,6 +1,6 @@
 # Fieldmerge
 
-Fill your own Word templates with the properties of your notes.
+Mail merge for Word (.docx) from your notes. Fill your own Word templates with note properties: invoices, contracts, letters or certificates.
 
 Write markers such as `{client}` in a Word file. Fieldmerge puts the values from your note in their place and saves a new Word file in your vault. Your template and your notes are not changed.
 
